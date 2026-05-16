@@ -1,0 +1,32 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: translator-backend
+  
+  # CORS Configuration
+  web:
+    cors:
+      allowed-origins: "*"
+      allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+      allowed-headers: "*"
+      allow-credentials: false
+      max-age: 3600
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.translator: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# HTTP Client Configuration
+webclient:
+  timeout:
+    connect: 30000
+    read: 60000
+    write: 60000
